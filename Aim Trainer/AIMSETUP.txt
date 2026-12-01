@@ -1,0 +1,11 @@
+BEFORE LAUNCHING CS2
+1. Set "-insecure" tag for boot options in steam 
+Right click on CS2 in Steam library >  Properties > General > Under launch Options paste "-insecure"
+2. Place CFG and VJS_C 
+Right click on CS2 in Steam library > Manage > Browse Local Files > Go to game\csgo and create a folder named "scripts" > place "aim_test.vjs_c" in scripts > Go to game\csgo\cfg and place "aim_test.cfg" here. (NOTE: ALWAYS DELETE THE "SCRIPTS" FOLDER BEFORE PLAYING THE GAME NORMALLY)
+
+AFTER LAUNCH
+HOW TO START AIM TRAINER
+Click PLAY > PRACTICE > CASUAL > DUST II > Make sure all options on the left are disabled then click GO
+Select a team then open the developer console (This may need to be enabled by hitting ESC > Settings menu > GAME then setting "Enable Developer Console" to "Yes" default bind is '`')
+Type 'exec aim_test' into the console and hit Enter. The trainer should then begin. Results for each round and the final results will be present in the developer console. 
