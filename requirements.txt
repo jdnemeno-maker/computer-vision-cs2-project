@@ -1,2 +1,2 @@
-pydirectinput==2.0.1
-pynput==1.8.2
+pillow>=13.0
+ultralytics>=8.4
