@@ -1,4 +1,2 @@
-evdev==2.0.0
+pydirectinput==2.0.1
 pynput==1.8.2
-python-xlib==0.33
-six==1.17.0

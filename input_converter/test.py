@@ -1,59 +1,53 @@
-import os
-
+import time
+import pydirectinput
 from pynput import keyboard
-from pynput.mouse import Controller
 
-mouse = Controller()
-MOVE_DISTANCE = 20
+MOVE_DISTANCE = 5
+TICK_INTERVAL = 0.002
 
+pydirectinput.PAUSE = 0
 
-def move_up():
-    mouse.move(0, -MOVE_DISTANCE)
+pressed = set()
 
-
-def move_down():
-    mouse.move(0, MOVE_DISTANCE)
-
-
-def move_left():
-    mouse.move(-MOVE_DISTANCE, 0)
-
-
-def move_right():
-    mouse.move(MOVE_DISTANCE, 0)
+MOVE_KEYS = {
+    keyboard.Key.up: (0, -1),
+    keyboard.Key.down: (0, 1),
+    keyboard.Key.left: (-1, 0),
+    keyboard.Key.right: (1, 0),
+}
 
 
 def on_press(key):
-    if isinstance(key, keyboard.KeyCode) and key.char:
-        if key.char == "8":
-            move_up()
-        elif key.char == "2":
-            move_down()
-        elif key.char == "4":
-            move_left()
-        elif key.char == "6":
-            move_right()
+    if key == keyboard.Key.esc:
+        return False  # stops the listener
+    if key in MOVE_KEYS:
+        pressed.add(key)
 
-    if key == keyboard.Key.up:
-        move_up()
-    elif key == keyboard.Key.down:
-        move_down()
-    elif key == keyboard.Key.left:
-        move_left()
-    elif key == keyboard.Key.right:
-        move_right()
+
+def on_release(key):
+    pressed.discard(key)
 
 
 def main():
-    print("Use keypad 8, 2, 4, or 6 to move the mouse. Press Esc to exit.")
+    print("Use arrow keys to move the mouse. Press Esc to exit.")
 
-    def on_press_with_exit(key):
-        if key == keyboard.Key.esc:
-            return False
-        on_press(key)
+    listener = keyboard.Listener(on_press=on_press, on_release=on_release)
+    listener.start()
 
-    with keyboard.Listener(on_press=on_press_with_exit) as listener:
-        listener.join()
+    try:
+        while listener.running:
+            dx = dy = 0
+            for key in tuple(pressed):  # copy so the listener thread can't mutate mid-iteration
+                kx, ky = MOVE_KEYS[key]
+                dx += kx
+                dy += ky
+
+            if dx or dy:
+                pydirectinput.moveRel(dx * MOVE_DISTANCE, dy * MOVE_DISTANCE, relative=True)
+
+            time.sleep(TICK_INTERVAL)
+    except KeyboardInterrupt:
+        listener.stop()
 
 
 if __name__ == "__main__":
