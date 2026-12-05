@@ -3,7 +3,7 @@ import math
 import pydirectinput
 
 HORIZONTAL_FOV = 106.26   # CS2 horizontal FOV on 16:9
-SENS = 3.0                # in-game sensitivity (set this to match your game)
+SENS = 1.73                # in-game sensitivity (set this to match your game)
 M_YAW = 0.022             # Source engine degrees per count at sens 1.0
 SCREEN_W = 1920           # game resolution width
 
@@ -32,6 +32,12 @@ def move_mouse_relative(counts_x, counts_y):
     ix, iy = round(counts_x), round(counts_y)
     _rem_x, _rem_y = counts_x - ix, counts_y - iy
     pydirectinput.moveRel(ix, iy, relative=True, _pause=False)
+
+
+def shoot():
+    pydirectinput.mouseDown(button="left")
+    time.sleep(2)
+    pydirectinput.mouseUp(button="left")
 
 
 if __name__ == "__main__":

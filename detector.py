@@ -42,7 +42,7 @@ def detect_boxes(image: Image.Image) -> None:
     result = MODEL.predict(
         source=model_image,
         save=False,
-        device=0,
+        device='cpu',
         quantize='fp16',
         classes=[0],
         verbose=False,
@@ -122,6 +122,10 @@ def annotate_image(
 
     return preview
 
+def get_image():
+    bounds = image_grabber.get_cs2_client_bounds()
+    return image_grabber.get_cs2_screenshot(bounds=bounds)
+
 def main() -> None:
     window = tk.Tk()
     window.title(PREVIEW_TITLE)
@@ -145,15 +149,8 @@ def main() -> None:
         nonlocal last_frame_start, smoothed_fps
 
         capture_start = time.perf_counter()
-        bounds = image_grabber.get_cs2_client_bounds()
-        if bounds is None:
-            preview.configure(image="", text="Waiting for capture window...")
-            preview.image = None
-            diagnostics.configure(text="Waiting for capture window...")
-            window.after(WINDOW_CHECK_MS, update_preview)
-            return
 
-        image = image_grabber.get_cs2_screenshot(bounds=bounds)
+        image = get_image()
         capture_ms = (time.perf_counter() - capture_start) * 1000
 
         inference_start = time.perf_counter()
@@ -203,7 +200,6 @@ def main() -> None:
 
     window.after(0, update_preview)
     window.mainloop()
-
 
 
 
