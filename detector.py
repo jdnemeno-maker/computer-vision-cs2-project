@@ -20,11 +20,14 @@ class Detection(NamedTuple):
     label: str
 
 
+current_detections: list[Detection] = []
+
+
 MODEL = YOLO(MODEL_PATH)
 
 
-def detect_boxes(image: Image.Image) -> list[Detection]:
-    """Run inference and return boxes in image pixel coordinates."""
+def detect_boxes(image: Image.Image) -> None:
+    """Run inference and update the current detections in image pixel coordinates."""
     if not 0 < MODEL_INPUT_SCALE <= 1:
         raise ValueError("MODEL_INPUT_SCALE must be greater than 0 and at most 1.")
 
@@ -46,7 +49,7 @@ def detect_boxes(image: Image.Image) -> list[Detection]:
     )[0]
     boxes = result.boxes
 
-    return [
+    current_detections[:] = [
         Detection(
             x1 * scale_x,
             y1 * scale_y,
@@ -61,6 +64,8 @@ def detect_boxes(image: Image.Image) -> list[Detection]:
         )
     ]
 
+def get_current_detections():
+    return current_detections
 
 def annotate_image(
     image: Image.Image,
@@ -152,7 +157,7 @@ def main() -> None:
         capture_ms = (time.perf_counter() - capture_start) * 1000
 
         inference_start = time.perf_counter()
-        detections = detect_boxes(image)
+        detect_boxes(image)
         inference_ms = (time.perf_counter() - inference_start) * 1000
 
         available_size = (
@@ -178,7 +183,7 @@ def main() -> None:
 
         rendered_image = annotate_image(
             image,
-            detections,
+            current_detections,
             available_size,
             fps_text,
         )
