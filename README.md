@@ -2,17 +2,13 @@
 College project for computer vision.
 
 ## Set up
+THE SET UP CURRENTLY ONLY WORKS ON WINDOWS
+
 Run these commands from the project root.
 This will be for setting up a virtual environment.
 
 ```powershell
 python -m venv .venv
-```
-
-### Linux and macOS
-Activate virtual environment
-```bash
-source .venv/bin/activate
 ```
 
 ### Windows
@@ -40,3 +36,11 @@ Deactivate the virtual environment when finished
 ```bash
 deactivate
 ```
+
+### Running the Program
+1. Before running, you need to update 'main.py' so that it uses your in-game settings
+2. You also need to have the window for Counter Strike 2 open in order to use the program, otherwise it will throw an error
+3. You can run 'main.py' when you finish the steps
+
+### Using the Aim Trainer
+Refer to 'Aim Trainer/AIMSETUP.txt' to set up an in-game script for testing the program

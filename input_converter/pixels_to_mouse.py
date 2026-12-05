@@ -5,6 +5,7 @@ import win32api,win32con
 
 HORIZONTAL_FOV = 106.26   # CS2 horizontal FOV on 16:9
 SENS = 1.73                # in-game sensitivity (set this to match your game)
+
 M_YAW = 0.022             # Source engine degrees per count at sens 1.0
 SCREEN_W = 1920           # game resolution width
 
@@ -15,15 +16,17 @@ _rem_x = 0.0
 _rem_y = 0.0
 
 
-def pixels_to_counts(dx, dy, screen_w=SCREEN_W):
+def pixels_to_counts(dx, dy, screen_w=SCREEN_W, sens=SENS, hfov=HORIZONTAL_FOV):
     """Convert a pixel offset from screen center into raw mouse counts."""
-    f = (screen_w / 2) / math.tan(math.radians(HORIZONTAL_FOV) / 2)
+    f = (screen_w / 2) / math.tan(math.radians(hfov) / 2)
     fy = (screen_w / 2) / math.tan(math.radians(73.74) / 2)
 
     yaw_deg = math.degrees(math.atan(dx / f))
     pitch_deg = math.degrees(math.atan(dy / f))
 
-    return yaw_deg / DEG_PER_COUNT, pitch_deg / DEG_PER_COUNT
+    deg_per_count = sens * M_YAW
+
+    return yaw_deg / deg_per_count, pitch_deg / deg_per_count
 
 
 def move_mouse_relative_old(counts_x, counts_y):

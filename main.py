@@ -4,8 +4,14 @@ import time
 import detector
 import input_converter.pixels_to_mouse as pixels_to_mouse
 
+
+### CONFIGURE THIS TO MATCH YOUR GAME SETTINGS ###
 SCREEN_WIDTH = 1920
 SCREEN_HEIGHT = 1080
+
+HORIZONTAL_FOV = 106.26   # 106.26 is the default CS2 horizontal FOV on 16:9 resolution
+SENS = 1.73                # in-game sensitivity
+###
 
 
 def convert_coords_to_uv(x, y):
@@ -13,6 +19,7 @@ def convert_coords_to_uv(x, y):
     dx = x - SCREEN_WIDTH / 2
     dy = y - SCREEN_HEIGHT / 2
     return dx, dy
+
 
 def main():
     image = detector.get_image()
@@ -39,7 +46,7 @@ def main():
         key=lambda head: math.sqrt(head[0] ** 2 + head[1] ** 2),
     )
 
-    cx, cy = pixels_to_mouse.pixels_to_counts(closest_head[0], closest_head[1], SCREEN_WIDTH)
+    cx, cy = pixels_to_mouse.pixels_to_counts(closest_head[0], closest_head[1], SCREEN_WIDTH, SENS, HORIZONTAL_FOV)
 
     print(closest_head)
 
