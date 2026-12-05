@@ -9,14 +9,10 @@ SCREEN_HEIGHT = 1080
 
 
 def convert_coords_to_uv(x, y):
-    """Return normalized UV offsets from the screen midpoint.
-
-    Screen coordinates have a top-left origin, so the vertical offset is
-    inverted to make positive V point upward.
-    """
-    u = (x - SCREEN_WIDTH / 2) / SCREEN_WIDTH
-    v = (SCREEN_HEIGHT / 2 - y) / SCREEN_HEIGHT
-    return u, v
+    """Return the pixel offset from the screen center as (u, v)."""
+    dx = x - SCREEN_WIDTH / 2
+    dy = y - SCREEN_HEIGHT / 2
+    return dx, dy
 
 def main():
     image = detector.get_image()
@@ -24,7 +20,7 @@ def main():
     detections = detector.get_current_detections()
 
     if len(detections) == 0:
-        time.sleep(5)
+        time.sleep(0.1)
         return
 
     print(detections)
@@ -33,7 +29,7 @@ def main():
 
     for detection in detections:
         head_x = (detection.x1 + detection.x2) / 2
-        head_y = detection.y1 + 0.2 * (detection.y2 - detection.y1)
+        head_y = detection.y1 + 0.4 * (detection.y2 - detection.y1)
 
         u, v = convert_coords_to_uv(head_x, head_y)
         heads.append((u, v))
@@ -45,10 +41,12 @@ def main():
 
     cx, cy = pixels_to_mouse.pixels_to_counts(closest_head[0], closest_head[1], SCREEN_WIDTH)
 
+    print(closest_head)
+
     pixels_to_mouse.move_mouse_relative(cx, cy)
     pixels_to_mouse.shoot()
 
-    time.sleep(1)
+    time.sleep(0.1)
     
 
 

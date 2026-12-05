@@ -6,7 +6,7 @@ from ultralytics import YOLO
 import image_grabber
 
 MODEL_PATH = r"weights\cs2_yolov10s.pt"
-MODEL_INPUT_SCALE = 0.3
+MODEL_INPUT_SCALE = 1
 PREVIEW_TITLE = "Object Detection Preview"
 MAX_PREVIEW_SIZE = (1280, 720)
 PREVIEW_REFRESH_MS = 1
@@ -44,7 +44,6 @@ def detect_boxes(image: Image.Image) -> None:
         save=False,
         device='cpu',
         quantize='fp16',
-        classes=[0],
         verbose=False,
     )[0]
     boxes = result.boxes
