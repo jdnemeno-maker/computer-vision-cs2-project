@@ -123,7 +123,7 @@ def annotate_image(
 
 def get_image():
     bounds = image_grabber.get_cs2_client_bounds()
-    return image_grabber.get_cs2_screenshot(bounds=bounds)
+    return image_grabber.get_cs2_screenshot(bounds=bounds), bounds
 
 def main() -> None:
     window = tk.Tk()

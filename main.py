@@ -1,8 +1,10 @@
 import math
 import time
 
+import cv2
 import detector
 import input_converter.pixels_to_mouse as pixels_to_mouse
+import numpy as np
 
 
 ### CONFIGURE THIS TO MATCH YOUR GAME SETTINGS ###
@@ -21,17 +23,29 @@ def convert_coords_to_uv(x, y):
     return dx, dy
 
 
+
 def main():
-    image = detector.get_image()
+    image, _ = detector.get_image()
     detector.detect_boxes(image)
     detections = detector.get_current_detections()
+    detection_image = detector.annotate_image(
+        image=image,
+        detections=detections,
+        max_size=(1280, 720),
+        fps_text="Live detections",
+    )
+    cv2.imshow(
+        "Detection Preview",
+        cv2.cvtColor(np.asarray(detection_image), cv2.COLOR_RGB2BGR),
+    )
+    cv2.waitKey(1)
 
     if len(detections) == 0:
         time.sleep(0.1)
         return
 
     print(detections)
-
+    
     heads = []
 
     for detection in detections:
@@ -58,5 +72,8 @@ def main():
 
 
 if __name__ == "__main__":
-    while True:
-        main()
+    try:
+        while True:
+            main()
+    finally:
+        cv2.destroyAllWindows()
