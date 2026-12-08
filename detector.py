@@ -6,7 +6,7 @@ from ultralytics import YOLO
 import image_grabber
 
 MODEL_PATH = r"weights\cs2_yolov10s.pt"
-MODEL_INPUT_SCALE = 1
+MODEL_INPUT_SCALE = 0.7
 PREVIEW_TITLE = "Object Detection Preview"
 MAX_PREVIEW_SIZE = (1280, 720)
 PREVIEW_REFRESH_MS = 1
