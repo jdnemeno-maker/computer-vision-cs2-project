@@ -42,7 +42,7 @@ def detect_boxes(image: Image.Image) -> None:
     result = MODEL.predict(
         source=model_image,
         save=False,
-        device='cpu',
+        device=0,
         quantize='fp16',
         verbose=False,
     )[0]
